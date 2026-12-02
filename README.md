@@ -173,7 +173,7 @@ not fix this; the stale registration lives in `HKLM` and is keyed by SID.
 - Touches only `DesktopConnector!*` keys — OneDrive and other cloud
   providers are left untouched
 - Clears orphaned Explorer shell namespace entries from every loaded user hive
-- `-DryRun` to preview, `-NoRestart` to leave the reboot to your RMM
+- `-WhatIf` to preview, `-NoRestart` to leave the reboot to your RMM
 - Distinct exit codes for RMM/SCCM use, and a `Run-Repair.cmd` launcher that
   self-elevates for non-technical staff
 
@@ -181,6 +181,38 @@ not fix this; the stale registration lives in `HKLM` and is keyed by SID.
 Autodesk Desktop Connector installed
 
 **[Full documentation and usage guide](https://github.com/bricomp-it/bricomp-public/blob/main/shared/utils/Repair-BCDesktopConnectorSyncRoot/README.md)**
+
+---
+
+### [Get-BCWUScanDiagnostics](https://github.com/bricomp-it/bricomp-public/blob/main/shared/windows-update/Get-BCWUScanDiagnostics)
+
+A read-only Windows Update diagnostic for the question "why does Windows
+Update say there is nothing to install?" It asks the Windows Update Agent
+directly instead of trusting the Settings page, and collects everything
+needed to explain the answer in one report. Built for Microsoft Teams Rooms
+on Windows, where Settings > Update history shows only a fraction of what
+is installed, and runs on any Windows 10/11 device.
+
+**Key features:**
+
+- Three Windows Update Agent searches (default source, hidden updates,
+  Windows Update direct) with result codes and HRESULTs, so a silent scan
+  failure is visible
+- Every update policy location — Group Policy, MDM, effective state, pause
+  state — with the provider behind each MDM value (Intune, ConfigMgr, WMI bridge)
+- Update history with the program that installed each update, a
+  per-installer summary, and every entry that did not succeed
+- Defender definitions summarized: current version and age, install counts,
+  and the last three
+- Network checks: WinHTTP and BITS proxy, the TLS certificate issuer seen for
+  Windows Update endpoints (catches SSL decryption), and clock offset
+- Plain-language findings, including hotpatch builds that don't match the
+  standard Patch Tuesday build
+- Makes no configuration changes
+
+**Requirements:** Windows PowerShell 5.1, Windows 10/11, run as Administrator
+
+**[Full documentation and usage guide](https://github.com/bricomp-it/bricomp-public/blob/main/shared/windows-update/Get-BCWUScanDiagnostics/README.md)**
 
 ---
 
